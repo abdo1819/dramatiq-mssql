@@ -1,5 +1,10 @@
 # Changes
 
+## Unreleased
+
+- Reproducible durable SQL/Redis/RabbitMQ comparison, SQL impact probes, and deployment-failure harnesses with raw results.
+- Recorded prerelease publication and hosted compatibility CI evidence.
+
 ## 0.2.0rc1
 
 - Batch claims and lease renewal; fresh ownership tokens on every claim.

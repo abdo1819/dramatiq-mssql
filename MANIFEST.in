@@ -2,3 +2,5 @@ include README.md LICENSE CHANGELOG.md DESIGN.md VALIDATION.md RELEASING.md SECU
 recursive-include tests *.py
 recursive-include benchmarks *.py *.md
 recursive-include scripts *.py
+
+recursive-include validation *.py *.md *.yml *.json

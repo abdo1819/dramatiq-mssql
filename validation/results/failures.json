@@ -1,0 +1,62 @@
+[
+  {
+    "scenario": "database_restart",
+    "outcome": "passed",
+    "expected_jobs": 100,
+    "unique_effects": 100,
+    "executions": 100,
+    "duplicate_executions": 0,
+    "total_seconds": 7.891,
+    "lease_seconds": 6,
+    "heartbeat_seconds": 1,
+    "actor_seconds": 0.03,
+    "enqueue_during_cutoff": null,
+    "outage_seconds": 6.378,
+    "drain_after_restore_seconds": 1.079
+  },
+  {
+    "scenario": "tcp_interruption",
+    "outcome": "passed",
+    "expected_jobs": 100,
+    "unique_effects": 100,
+    "executions": 108,
+    "duplicate_executions": 8,
+    "total_seconds": 11.522,
+    "lease_seconds": 6,
+    "heartbeat_seconds": 1,
+    "actor_seconds": 0.03,
+    "enqueue_during_cutoff": "ConnectionClosed",
+    "outage_seconds": 8.002,
+    "drain_after_restore_seconds": 3.087
+  },
+  {
+    "scenario": "long_running",
+    "outcome": "passed",
+    "expected_jobs": 12,
+    "unique_effects": 12,
+    "executions": 12,
+    "duplicate_executions": 0,
+    "total_seconds": 24.118,
+    "lease_seconds": 6,
+    "heartbeat_seconds": 1,
+    "actor_seconds": 8,
+    "enqueue_during_cutoff": null,
+    "outage_seconds": null,
+    "drain_after_restore_seconds": null
+  },
+  {
+    "scenario": "concurrent_producers",
+    "outcome": "passed",
+    "expected_jobs": 400,
+    "unique_effects": 400,
+    "executions": 400,
+    "duplicate_executions": 0,
+    "total_seconds": 4.274,
+    "lease_seconds": 6,
+    "heartbeat_seconds": 1,
+    "actor_seconds": 0.03,
+    "enqueue_during_cutoff": null,
+    "outage_seconds": null,
+    "drain_after_restore_seconds": null
+  }
+]

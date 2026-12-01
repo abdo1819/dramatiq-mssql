@@ -1,0 +1,11 @@
+{
+  "recorded_at_utc": "2026-12-01T12:44:40.939433+00:00",
+  "platform": "Linux-5.15.153.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "logical_cpus": 20,
+  "cpu_model": "13th Gen Intel(R) Core(TM) i7-13700H",
+  "memory_total_kib": 32729456,
+  "placement": "single local Docker host; loopback published ports; existing development services remain running",
+  "sql_memory_limit_gib": 3,
+  "other_memory_limit_gib": 1,
+  "cpu_limit_per_service": 2
+}

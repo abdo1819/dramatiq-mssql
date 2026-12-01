@@ -1,0 +1,1758 @@
+{
+  "python": "3.13.2",
+  "platform": "Linux-5.15.153.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "logical_cpus": 20,
+  "durability": {
+    "sql": "FULL recovery; DELAYED_DURABILITY=DISABLED",
+    "redis": "AOF yes; appendfsync always; noeviction",
+    "rabbitmq": "durable classic queues; persistent messages; publisher confirms"
+  },
+  "dramatiq": "2.2.0",
+  "runs": [
+    {
+      "broker": "sql",
+      "mode": "idle",
+      "jobs": 0,
+      "threads": 4,
+      "producer_threads": 4,
+      "payload_bytes": 256,
+      "seconds": 15.002,
+      "queue_drained_seconds": 15.002,
+      "target_rate_per_second": null,
+      "executions": 0,
+      "unique_jobs": 0,
+      "enqueue_per_second": null,
+      "completions_per_second": 0,
+      "latency_ms": {
+        "0.5": null,
+        "0.95": null,
+        "0.99": null
+      },
+      "sql_probe_ms": {
+        "0.5": 1.981,
+        "0.95": 4.173,
+        "0.99": 5.376
+      },
+      "sql_probe_samples": 146,
+      "sql_broker_statements": 38,
+      "sql_log_bytes_written": 0,
+      "broker_resources": {
+        "cpu_core_percent": 3.261,
+        "memory_end_mib": 1107.43,
+        "block_read_bytes": null,
+        "block_write_bytes": null
+      },
+      "sql_resources": {
+        "cpu_core_percent": 3.26,
+        "memory_end_mib": 1107.43,
+        "block_read_bytes": null,
+        "block_write_bytes": null
+      }
+    },
+    {
+      "broker": "redis",
+      "mode": "idle",
+      "jobs": 0,
+      "threads": 4,
+      "producer_threads": 4,
+      "payload_bytes": 256,
+      "seconds": 15.002,
+      "queue_drained_seconds": 15.002,
+      "target_rate_per_second": null,
+      "executions": 0,
+      "unique_jobs": 0,
+      "enqueue_per_second": null,
+      "completions_per_second": 0,
+      "latency_ms": {
+        "0.5": null,
+        "0.95": null,
+        "0.99": null
+      },
+      "sql_probe_ms": {
+        "0.5": 1.888,
+        "0.95": 3.566,
+        "0.99": 4.632
+      },
+      "sql_probe_samples": 129,
+      "sql_broker_statements": 0,
+      "sql_log_bytes_written": 0,
+      "broker_resources": {
+        "cpu_core_percent": 0.414,
+        "memory_end_mib": 66.11,
+        "block_read_bytes": null,
+        "block_write_bytes": null
+      },
+      "sql_resources": {
+        "cpu_core_percent": 1.987,
+        "memory_end_mib": 1107.54,
+        "block_read_bytes": null,
+        "block_write_bytes": null
+      }
+    },
+    {
+      "broker": "rabbitmq",
+      "mode": "idle",
+      "jobs": 0,
+      "threads": 4,
+      "producer_threads": 4,
+      "payload_bytes": 256,
+      "seconds": 15.002,
+      "queue_drained_seconds": 15.002,
+      "target_rate_per_second": null,
+      "executions": 0,
+      "unique_jobs": 0,
+      "enqueue_per_second": null,
+      "completions_per_second": 0,
+      "latency_ms": {
+        "0.5": null,
+        "0.95": null,
+        "0.99": null
+      },
+      "sql_probe_ms": {
+        "0.5": 1.912,
+        "0.95": 4.737,
+        "0.99": 5.363
+      },
+      "sql_probe_samples": 143,
+      "sql_broker_statements": 0,
+      "sql_log_bytes_written": 0,
+      "broker_resources": {
+        "cpu_core_percent": 0.368,
+        "memory_end_mib": 165.44,
+        "block_read_bytes": null,
+        "block_write_bytes": null
+      },
+      "sql_resources": {
+        "cpu_core_percent": 2.317,
+        "memory_end_mib": 1107.5,
+        "block_read_bytes": null,
+        "block_write_bytes": null
+      }
+    },
+    {
+      "broker": "sql",
+      "mode": "burst",
+      "jobs": 1000,
+      "threads": 4,
+      "producer_threads": 4,
+      "payload_bytes": 256,
+      "seconds": 7.875,
+      "queue_drained_seconds": 7.934,
+      "target_rate_per_second": null,
+      "executions": 1000,
+      "unique_jobs": 1000,
+      "enqueue_per_second": 570.13,
+      "completions_per_second": 126.99,
+      "latency_ms": {
+        "0.5": 3500.728,
+        "0.95": 6032.147,
+        "0.99": 6248.663
+      },
+      "sql_probe_ms": {
+        "0.5": 1.922,
+        "0.95": 5.277,
+        "0.99": 9.771
+      },
+      "sql_probe_samples": 61,
+      "sql_broker_statements": 2139,
+      "sql_log_bytes_written": 10649600,
+      "broker_resources": {
+        "cpu_core_percent": 53.985,
+        "memory_end_mib": 1113.58,
+        "block_read_bytes": null,
+        "block_write_bytes": null
+      },
+      "sql_resources": {
+        "cpu_core_percent": 53.985,
+        "memory_end_mib": 1113.3,
+        "block_read_bytes": null,
+        "block_write_bytes": null
+      },
+      "repeat": 0
+    },
+    {
+      "broker": "redis",
+      "mode": "burst",
+      "jobs": 1000,
+      "threads": 4,
+      "producer_threads": 4,
+      "payload_bytes": 256,
+      "seconds": 1.187,
+      "queue_drained_seconds": 1.292,
+      "target_rate_per_second": null,
+      "executions": 1000,
+      "unique_jobs": 1000,
+      "enqueue_per_second": 1162.53,
+      "completions_per_second": 842.38,
+      "latency_ms": {
+        "0.5": 160.553,
+        "0.95": 324.201,
+        "0.99": 330.929
+      },
+      "sql_probe_ms": {
+        "0.5": 3.802,
+        "0.95": 8.653,
+        "0.99": 8.653
+      },
+      "sql_probe_samples": 13,
+      "sql_broker_statements": 0,
+      "sql_log_bytes_written": 0,
+      "broker_resources": {
+        "cpu_core_percent": 10.553,
+        "memory_end_mib": 67.82,
+        "block_read_bytes": null,
+        "block_write_bytes": null
+      },
+      "sql_resources": {
+        "cpu_core_percent": 3.533,
+        "memory_end_mib": 1113.2,
+        "block_read_bytes": null,
+        "block_write_bytes": null
+      },
+      "repeat": 0
+    },
+    {
+      "broker": "rabbitmq",
+      "mode": "burst",
+      "jobs": 1000,
+      "threads": 4,
+      "producer_threads": 4,
+      "payload_bytes": 256,
+      "seconds": 0.789,
+      "queue_drained_seconds": 1.827,
+      "target_rate_per_second": null,
+      "executions": 1000,
+      "unique_jobs": 1000,
+      "enqueue_per_second": 1342.68,
+      "completions_per_second": 1267.01,
+      "latency_ms": {
+        "0.5": 89.019,
+        "0.95": 137.251,
+        "0.99": 139.037
+      },
+      "sql_probe_ms": {
+        "0.5": 1.879,
+        "0.95": 12.59,
+        "0.99": 12.59
+      },
+      "sql_probe_samples": 18,
+      "sql_broker_statements": 0,
+      "sql_log_bytes_written": 0,
+      "broker_resources": {
+        "cpu_core_percent": 47.546,
+        "memory_end_mib": 167.34,
+        "block_read_bytes": null,
+        "block_write_bytes": null
+      },
+      "sql_resources": {
+        "cpu_core_percent": 2.392,
+        "memory_end_mib": 1113.18,
+        "block_read_bytes": null,
+        "block_write_bytes": null
+      },
+      "repeat": 0
+    },
+    {
+      "broker": "sql",
+      "mode": "burst",
+      "jobs": 1000,
+      "threads": 16,
+      "producer_threads": 4,
+      "payload_bytes": 256,
+      "seconds": 3.985,
+      "queue_drained_seconds": 4.049,
+      "target_rate_per_second": null,
+      "executions": 1000,
+      "unique_jobs": 1000,
+      "enqueue_per_second": 251.6,
+      "completions_per_second": 250.95,
+      "latency_ms": {
+        "0.5": 38.209,
+        "0.95": 66.125,
+        "0.99": 77.896
+      },
+      "sql_probe_ms": {
+        "0.5": 7.626,
+        "0.95": 16.811,
+        "0.99": 19.651
+      },
+      "sql_probe_samples": 38,
+      "sql_broker_statements": 2168,
+      "sql_log_bytes_written": 10969088,
+      "broker_resources": {
+        "cpu_core_percent": 196.655,
+        "memory_end_mib": 1132.65,
+        "block_read_bytes": null,
+        "block_write_bytes": null
+      },
+      "sql_resources": {
+        "cpu_core_percent": 196.655,
+        "memory_end_mib": 1132.52,
+        "block_read_bytes": null,
+        "block_write_bytes": null
+      },
+      "repeat": 0
+    },
+    {
+      "broker": "redis",
+      "mode": "burst",
+      "jobs": 1000,
+      "threads": 16,
+      "producer_threads": 4,
+      "payload_bytes": 256,
+      "seconds": 0.926,
+      "queue_drained_seconds": 1.031,
+      "target_rate_per_second": null,
+      "executions": 1000,
+      "unique_jobs": 1000,
+      "enqueue_per_second": 1089.33,
+      "completions_per_second": 1080.45,
+      "latency_ms": {
+        "0.5": 5.56,
+        "0.95": 8.951,
+        "0.99": 13.741
+      },
+      "sql_probe_ms": {
+        "0.5": 4.909,
+        "0.95": 9.758,
+        "0.99": 9.758
+      },
+      "sql_probe_samples": 10,
+      "sql_broker_statements": 0,
+      "sql_log_bytes_written": 0,
+      "broker_resources": {
+        "cpu_core_percent": 11.186,
+        "memory_end_mib": 69.57,
+        "block_read_bytes": null,
+        "block_write_bytes": null
+      },
+      "sql_resources": {
+        "cpu_core_percent": 2.591,
+        "memory_end_mib": 1132.21,
+        "block_read_bytes": null,
+        "block_write_bytes": null
+      },
+      "repeat": 0
+    },
+    {
+      "broker": "rabbitmq",
+      "mode": "burst",
+      "jobs": 1000,
+      "threads": 16,
+      "producer_threads": 4,
+      "payload_bytes": 256,
+      "seconds": 0.659,
+      "queue_drained_seconds": 1.689,
+      "target_rate_per_second": null,
+      "executions": 1000,
+      "unique_jobs": 1000,
+      "enqueue_per_second": 1572.37,
+      "completions_per_second": 1517.84,
+      "latency_ms": {
+        "0.5": 58.248,
+        "0.95": 108.7,
+        "0.99": 113.826
+      },
+      "sql_probe_ms": {
+        "0.5": 3.212,
+        "0.95": 128.312,
+        "0.99": 128.312
+      },
+      "sql_probe_samples": 17,
+      "sql_broker_statements": 0,
+      "sql_log_bytes_written": 233472,
+      "broker_resources": {
+        "cpu_core_percent": 39.052,
+        "memory_end_mib": 166.85,
+        "block_read_bytes": null,
+        "block_write_bytes": null
+      },
+      "sql_resources": {
+        "cpu_core_percent": 4.441,
+        "memory_end_mib": 1132.52,
+        "block_read_bytes": null,
+        "block_write_bytes": null
+      },
+      "repeat": 0
+    },
+    {
+      "broker": "sql",
+      "mode": "burst",
+      "jobs": 1000,
+      "threads": 4,
+      "producer_threads": 4,
+      "payload_bytes": 4096,
+      "seconds": 8.105,
+      "queue_drained_seconds": 8.165,
+      "target_rate_per_second": null,
+      "executions": 1000,
+      "unique_jobs": 1000,
+      "enqueue_per_second": 541.21,
+      "completions_per_second": 123.38,
+      "latency_ms": {
+        "0.5": 3751.966,
+        "0.95": 6096.808,
+        "0.99": 6288.548
+      },
+      "sql_probe_ms": {
+        "0.5": 1.784,
+        "0.95": 7.064,
+        "0.99": 9.549
+      },
+      "sql_probe_samples": 63,
+      "sql_broker_statements": 2137,
+      "sql_log_bytes_written": 20656128,
+      "broker_resources": {
+        "cpu_core_percent": 59.619,
+        "memory_end_mib": 1159.74,
+        "block_read_bytes": null,
+        "block_write_bytes": null
+      },
+      "sql_resources": {
+        "cpu_core_percent": 59.619,
+        "memory_end_mib": 1159.74,
+        "block_read_bytes": null,
+        "block_write_bytes": null
+      },
+      "repeat": 0
+    },
+    {
+      "broker": "redis",
+      "mode": "burst",
+      "jobs": 1000,
+      "threads": 4,
+      "producer_threads": 4,
+      "payload_bytes": 4096,
+      "seconds": 1.174,
+      "queue_drained_seconds": 1.279,
+      "target_rate_per_second": null,
+      "executions": 1000,
+      "unique_jobs": 1000,
+      "enqueue_per_second": 1163.6,
+      "completions_per_second": 852.09,
+      "latency_ms": {
+        "0.5": 158.418,
+        "0.95": 300.039,
+        "0.99": 316.536
+      },
+      "sql_probe_ms": {
+        "0.5": 2.301,
+        "0.95": 8.101,
+        "0.99": 8.101
+      },
+      "sql_probe_samples": 13,
+      "sql_broker_statements": 0,
+      "sql_log_bytes_written": 0,
+      "broker_resources": {
+        "cpu_core_percent": 12.201,
+        "memory_end_mib": 76.47,
+        "block_read_bytes": null,
+        "block_write_bytes": null
+      },
+      "sql_resources": {
+        "cpu_core_percent": 2.31,
+        "memory_end_mib": 1159.65,
+        "block_read_bytes": null,
+        "block_write_bytes": null
+      },
+      "repeat": 0
+    },
+    {
+      "broker": "rabbitmq",
+      "mode": "burst",
+      "jobs": 1000,
+      "threads": 4,
+      "producer_threads": 4,
+      "payload_bytes": 4096,
+      "seconds": 0.737,
+      "queue_drained_seconds": 1.758,
+      "target_rate_per_second": null,
+      "executions": 1000,
+      "unique_jobs": 1000,
+      "enqueue_per_second": 1539.74,
+      "completions_per_second": 1357.42,
+      "latency_ms": {
+        "0.5": 132.455,
+        "0.95": 189.094,
+        "0.99": 196.236
+      },
+      "sql_probe_ms": {
+        "0.5": 2.057,
+        "0.95": 11.442,
+        "0.99": 11.442
+      },
+      "sql_probe_samples": 17,
+      "sql_broker_statements": 0,
+      "sql_log_bytes_written": 0,
+      "broker_resources": {
+        "cpu_core_percent": 36.689,
+        "memory_end_mib": 195.8,
+        "block_read_bytes": null,
+        "block_write_bytes": null
+      },
+      "sql_resources": {
+        "cpu_core_percent": 2.171,
+        "memory_end_mib": 1159.54,
+        "block_read_bytes": null,
+        "block_write_bytes": null
+      },
+      "repeat": 0
+    },
+    {
+      "broker": "sql",
+      "mode": "burst",
+      "jobs": 1000,
+      "threads": 16,
+      "producer_threads": 4,
+      "payload_bytes": 4096,
+      "seconds": 4.115,
+      "queue_drained_seconds": 4.126,
+      "target_rate_per_second": null,
+      "executions": 1000,
+      "unique_jobs": 1000,
+      "enqueue_per_second": 243.74,
+      "completions_per_second": 243.0,
+      "latency_ms": {
+        "0.5": 42.172,
+        "0.95": 73.635,
+        "0.99": 93.324
+      },
+      "sql_probe_ms": {
+        "0.5": 7.511,
+        "0.95": 18.754,
+        "0.99": 25.518
+      },
+      "sql_probe_samples": 38,
+      "sql_broker_statements": 2157,
+      "sql_log_bytes_written": 19628032,
+      "broker_resources": {
+        "cpu_core_percent": 198.761,
+        "memory_end_mib": 1186.94,
+        "block_read_bytes": null,
+        "block_write_bytes": null
+      },
+      "sql_resources": {
+        "cpu_core_percent": 198.76,
+        "memory_end_mib": 1186.72,
+        "block_read_bytes": null,
+        "block_write_bytes": null
+      },
+      "repeat": 0
+    },
+    {
+      "broker": "redis",
+      "mode": "burst",
+      "jobs": 1000,
+      "threads": 16,
+      "producer_threads": 4,
+      "payload_bytes": 4096,
+      "seconds": 0.966,
+      "queue_drained_seconds": 1.07,
+      "target_rate_per_second": null,
+      "executions": 1000,
+      "unique_jobs": 1000,
+      "enqueue_per_second": 1036.44,
+      "completions_per_second": 1035.27,
+      "latency_ms": {
+        "0.5": 5.632,
+        "0.95": 12.15,
+        "0.99": 23.031
+      },
+      "sql_probe_ms": {
+        "0.5": 3.448,
+        "0.95": 9.682,
+        "0.99": 9.682
+      },
+      "sql_probe_samples": 11,
+      "sql_broker_statements": 0,
+      "sql_log_bytes_written": 0,
+      "broker_resources": {
+        "cpu_core_percent": 14.377,
+        "memory_end_mib": 16.44,
+        "block_read_bytes": null,
+        "block_write_bytes": null
+      },
+      "sql_resources": {
+        "cpu_core_percent": 2.156,
+        "memory_end_mib": 1185.9,
+        "block_read_bytes": null,
+        "block_write_bytes": null
+      },
+      "repeat": 0
+    },
+    {
+      "broker": "rabbitmq",
+      "mode": "burst",
+      "jobs": 1000,
+      "threads": 16,
+      "producer_threads": 4,
+      "payload_bytes": 4096,
+      "seconds": 0.677,
+      "queue_drained_seconds": 1.71,
+      "target_rate_per_second": null,
+      "executions": 1000,
+      "unique_jobs": 1000,
+      "enqueue_per_second": 1579.05,
+      "completions_per_second": 1478.06,
+      "latency_ms": {
+        "0.5": 87.876,
+        "0.95": 152.684,
+        "0.99": 158.699
+      },
+      "sql_probe_ms": {
+        "0.5": 2.647,
+        "0.95": 12.661,
+        "0.99": 12.661
+      },
+      "sql_probe_samples": 17,
+      "sql_broker_statements": 0,
+      "sql_log_bytes_written": 0,
+      "broker_resources": {
+        "cpu_core_percent": 31.488,
+        "memory_end_mib": 167.81,
+        "block_read_bytes": null,
+        "block_write_bytes": null
+      },
+      "sql_resources": {
+        "cpu_core_percent": 2.133,
+        "memory_end_mib": 1185.92,
+        "block_read_bytes": null,
+        "block_write_bytes": null
+      },
+      "repeat": 0
+    },
+    {
+      "broker": "redis",
+      "mode": "burst",
+      "jobs": 1000,
+      "threads": 4,
+      "producer_threads": 4,
+      "payload_bytes": 256,
+      "seconds": 1.126,
+      "queue_drained_seconds": 1.232,
+      "target_rate_per_second": null,
+      "executions": 1000,
+      "unique_jobs": 1000,
+      "enqueue_per_second": 1176.39,
+      "completions_per_second": 888.49,
+      "latency_ms": {
+        "0.5": 150.634,
+        "0.95": 264.991,
+        "0.99": 275.433
+      },
+      "sql_probe_ms": {
+        "0.5": 3.149,
+        "0.95": 8.552,
+        "0.99": 8.552
+      },
+      "sql_probe_samples": 12,
+      "sql_broker_statements": 0,
+      "sql_log_bytes_written": 0,
+      "broker_resources": {
+        "cpu_core_percent": 10.496,
+        "memory_end_mib": 18.14,
+        "block_read_bytes": null,
+        "block_write_bytes": null
+      },
+      "sql_resources": {
+        "cpu_core_percent": 2.091,
+        "memory_end_mib": 1185.92,
+        "block_read_bytes": null,
+        "block_write_bytes": null
+      },
+      "repeat": 1
+    },
+    {
+      "broker": "rabbitmq",
+      "mode": "burst",
+      "jobs": 1000,
+      "threads": 4,
+      "producer_threads": 4,
+      "payload_bytes": 256,
+      "seconds": 0.716,
+      "queue_drained_seconds": 1.748,
+      "target_rate_per_second": null,
+      "executions": 1000,
+      "unique_jobs": 1000,
+      "enqueue_per_second": 1487.59,
+      "completions_per_second": 1396.84,
+      "latency_ms": {
+        "0.5": 70.378,
+        "0.95": 142.111,
+        "0.99": 152.194
+      },
+      "sql_probe_ms": {
+        "0.5": 4.34,
+        "0.95": 11.674,
+        "0.99": 11.674
+      },
+      "sql_probe_samples": 17,
+      "sql_broker_statements": 0,
+      "sql_log_bytes_written": 0,
+      "broker_resources": {
+        "cpu_core_percent": 41.126,
+        "memory_end_mib": 155.31,
+        "block_read_bytes": null,
+        "block_write_bytes": null
+      },
+      "sql_resources": {
+        "cpu_core_percent": 2.687,
+        "memory_end_mib": 1185.91,
+        "block_read_bytes": null,
+        "block_write_bytes": null
+      },
+      "repeat": 1
+    },
+    {
+      "broker": "sql",
+      "mode": "burst",
+      "jobs": 1000,
+      "threads": 4,
+      "producer_threads": 4,
+      "payload_bytes": 256,
+      "seconds": 6.87,
+      "queue_drained_seconds": 6.93,
+      "target_rate_per_second": null,
+      "executions": 1000,
+      "unique_jobs": 1000,
+      "enqueue_per_second": 570.11,
+      "completions_per_second": 145.56,
+      "latency_ms": {
+        "0.5": 2584.525,
+        "0.95": 4901.219,
+        "0.99": 5096.154
+      },
+      "sql_probe_ms": {
+        "0.5": 1.849,
+        "0.95": 5.615,
+        "0.99": 15.173
+      },
+      "sql_probe_samples": 68,
+      "sql_broker_statements": 2138,
+      "sql_log_bytes_written": 11468800,
+      "broker_resources": {
+        "cpu_core_percent": 65.129,
+        "memory_end_mib": 1192.82,
+        "block_read_bytes": null,
+        "block_write_bytes": null
+      },
+      "sql_resources": {
+        "cpu_core_percent": 65.104,
+        "memory_end_mib": 1192.8,
+        "block_read_bytes": null,
+        "block_write_bytes": null
+      },
+      "repeat": 1
+    },
+    {
+      "broker": "redis",
+      "mode": "burst",
+      "jobs": 1000,
+      "threads": 16,
+      "producer_threads": 4,
+      "payload_bytes": 256,
+      "seconds": 0.966,
+      "queue_drained_seconds": 1.07,
+      "target_rate_per_second": null,
+      "executions": 1000,
+      "unique_jobs": 1000,
+      "enqueue_per_second": 1037.19,
+      "completions_per_second": 1035.63,
+      "latency_ms": {
+        "0.5": 5.807,
+        "0.95": 10.723,
+        "0.99": 32.305
+      },
+      "sql_probe_ms": {
+        "0.5": 4.869,
+        "0.95": 10.983,
+        "0.99": 10.983
+      },
+      "sql_probe_samples": 11,
+      "sql_broker_statements": 0,
+      "sql_log_bytes_written": 0,
+      "broker_resources": {
+        "cpu_core_percent": 11.976,
+        "memory_end_mib": 18.47,
+        "block_read_bytes": null,
+        "block_write_bytes": null
+      },
+      "sql_resources": {
+        "cpu_core_percent": 2.467,
+        "memory_end_mib": 1192.08,
+        "block_read_bytes": null,
+        "block_write_bytes": null
+      },
+      "repeat": 1
+    },
+    {
+      "broker": "rabbitmq",
+      "mode": "burst",
+      "jobs": 1000,
+      "threads": 16,
+      "producer_threads": 4,
+      "payload_bytes": 256,
+      "seconds": 0.712,
+      "queue_drained_seconds": 1.737,
+      "target_rate_per_second": null,
+      "executions": 1000,
+      "unique_jobs": 1000,
+      "enqueue_per_second": 1442.09,
+      "completions_per_second": 1403.96,
+      "latency_ms": {
+        "0.5": 36.475,
+        "0.95": 76.857,
+        "0.99": 79.704
+      },
+      "sql_probe_ms": {
+        "0.5": 2.19,
+        "0.95": 13.728,
+        "0.99": 13.728
+      },
+      "sql_probe_samples": 17,
+      "sql_broker_statements": 0,
+      "sql_log_bytes_written": 12288,
+      "broker_resources": {
+        "cpu_core_percent": 41.503,
+        "memory_end_mib": 152.78,
+        "block_read_bytes": null,
+        "block_write_bytes": null
+      },
+      "sql_resources": {
+        "cpu_core_percent": 2.684,
+        "memory_end_mib": 1192.12,
+        "block_read_bytes": null,
+        "block_write_bytes": null
+      },
+      "repeat": 1
+    },
+    {
+      "broker": "sql",
+      "mode": "burst",
+      "jobs": 1000,
+      "threads": 16,
+      "producer_threads": 4,
+      "payload_bytes": 256,
+      "seconds": 4.142,
+      "queue_drained_seconds": 4.154,
+      "target_rate_per_second": null,
+      "executions": 1000,
+      "unique_jobs": 1000,
+      "enqueue_per_second": 242.2,
+      "completions_per_second": 241.4,
+      "latency_ms": {
+        "0.5": 43.641,
+        "0.95": 72.083,
+        "0.99": 90.988
+      },
+      "sql_probe_ms": {
+        "0.5": 6.904,
+        "0.95": 21.669,
+        "0.99": 25.375
+      },
+      "sql_probe_samples": 39,
+      "sql_broker_statements": 2153,
+      "sql_log_bytes_written": 11186176,
+      "broker_resources": {
+        "cpu_core_percent": 199.017,
+        "memory_end_mib": 1209.84,
+        "block_read_bytes": null,
+        "block_write_bytes": null
+      },
+      "sql_resources": {
+        "cpu_core_percent": 199.017,
+        "memory_end_mib": 1209.71,
+        "block_read_bytes": null,
+        "block_write_bytes": null
+      },
+      "repeat": 1
+    },
+    {
+      "broker": "redis",
+      "mode": "burst",
+      "jobs": 1000,
+      "threads": 4,
+      "producer_threads": 4,
+      "payload_bytes": 4096,
+      "seconds": 1.155,
+      "queue_drained_seconds": 1.26,
+      "target_rate_per_second": null,
+      "executions": 1000,
+      "unique_jobs": 1000,
+      "enqueue_per_second": 1133.57,
+      "completions_per_second": 865.43,
+      "latency_ms": {
+        "0.5": 145.372,
+        "0.95": 255.533,
+        "0.99": 271.088
+      },
+      "sql_probe_ms": {
+        "0.5": 2.821,
+        "0.95": 8.351,
+        "0.99": 8.351
+      },
+      "sql_probe_samples": 13,
+      "sql_broker_statements": 0,
+      "sql_log_bytes_written": 0,
+      "broker_resources": {
+        "cpu_core_percent": 12.095,
+        "memory_end_mib": 24.92,
+        "block_read_bytes": null,
+        "block_write_bytes": null
+      },
+      "sql_resources": {
+        "cpu_core_percent": 2.05,
+        "memory_end_mib": 1209.12,
+        "block_read_bytes": null,
+        "block_write_bytes": null
+      },
+      "repeat": 1
+    },
+    {
+      "broker": "rabbitmq",
+      "mode": "burst",
+      "jobs": 1000,
+      "threads": 4,
+      "producer_threads": 4,
+      "payload_bytes": 4096,
+      "seconds": 0.679,
+      "queue_drained_seconds": 1.707,
+      "target_rate_per_second": null,
+      "executions": 1000,
+      "unique_jobs": 1000,
+      "enqueue_per_second": 1626.06,
+      "completions_per_second": 1472.4,
+      "latency_ms": {
+        "0.5": 108.404,
+        "0.95": 181.305,
+        "0.99": 187.967
+      },
+      "sql_probe_ms": {
+        "0.5": 3.664,
+        "0.95": 11.368,
+        "0.99": 11.368
+      },
+      "sql_probe_samples": 17,
+      "sql_broker_statements": 0,
+      "sql_log_bytes_written": 0,
+      "broker_resources": {
+        "cpu_core_percent": 32.428,
+        "memory_end_mib": 161.33,
+        "block_read_bytes": null,
+        "block_write_bytes": null
+      },
+      "sql_resources": {
+        "cpu_core_percent": 2.52,
+        "memory_end_mib": 1209.0,
+        "block_read_bytes": null,
+        "block_write_bytes": null
+      },
+      "repeat": 1
+    },
+    {
+      "broker": "sql",
+      "mode": "burst",
+      "jobs": 1000,
+      "threads": 4,
+      "producer_threads": 4,
+      "payload_bytes": 4096,
+      "seconds": 7.073,
+      "queue_drained_seconds": 7.133,
+      "target_rate_per_second": null,
+      "executions": 1000,
+      "unique_jobs": 1000,
+      "enqueue_per_second": 504.81,
+      "completions_per_second": 141.39,
+      "latency_ms": {
+        "0.5": 2719.333,
+        "0.95": 4867.799,
+        "0.99": 5053.72
+      },
+      "sql_probe_ms": {
+        "0.5": 2.16,
+        "0.95": 6.817,
+        "0.99": 8.428
+      },
+      "sql_probe_samples": 70,
+      "sql_broker_statements": 2138,
+      "sql_log_bytes_written": 21352448,
+      "broker_resources": {
+        "cpu_core_percent": 72.249,
+        "memory_end_mib": 1218.58,
+        "block_read_bytes": null,
+        "block_write_bytes": null
+      },
+      "sql_resources": {
+        "cpu_core_percent": 72.246,
+        "memory_end_mib": 1218.52,
+        "block_read_bytes": null,
+        "block_write_bytes": null
+      },
+      "repeat": 1
+    },
+    {
+      "broker": "redis",
+      "mode": "burst",
+      "jobs": 1000,
+      "threads": 16,
+      "producer_threads": 4,
+      "payload_bytes": 4096,
+      "seconds": 0.961,
+      "queue_drained_seconds": 1.067,
+      "target_rate_per_second": null,
+      "executions": 1000,
+      "unique_jobs": 1000,
+      "enqueue_per_second": 1041.42,
+      "completions_per_second": 1040.06,
+      "latency_ms": {
+        "0.5": 5.677,
+        "0.95": 9.344,
+        "0.99": 15.511
+      },
+      "sql_probe_ms": {
+        "0.5": 4.6,
+        "0.95": 8.847,
+        "0.99": 8.847
+      },
+      "sql_probe_samples": 11,
+      "sql_broker_statements": 0,
+      "sql_log_bytes_written": 0,
+      "broker_resources": {
+        "cpu_core_percent": 13.547,
+        "memory_end_mib": 29.7,
+        "block_read_bytes": null,
+        "block_write_bytes": null
+      },
+      "sql_resources": {
+        "cpu_core_percent": 2.274,
+        "memory_end_mib": 1218.42,
+        "block_read_bytes": null,
+        "block_write_bytes": null
+      },
+      "repeat": 1
+    },
+    {
+      "broker": "rabbitmq",
+      "mode": "burst",
+      "jobs": 1000,
+      "threads": 16,
+      "producer_threads": 4,
+      "payload_bytes": 4096,
+      "seconds": 0.749,
+      "queue_drained_seconds": 1.775,
+      "target_rate_per_second": null,
+      "executions": 1000,
+      "unique_jobs": 1000,
+      "enqueue_per_second": 1420.66,
+      "completions_per_second": 1334.72,
+      "latency_ms": {
+        "0.5": 94.384,
+        "0.95": 174.811,
+        "0.99": 182.73
+      },
+      "sql_probe_ms": {
+        "0.5": 2.173,
+        "0.95": 13.165,
+        "0.99": 13.165
+      },
+      "sql_probe_samples": 17,
+      "sql_broker_statements": 0,
+      "sql_log_bytes_written": 0,
+      "broker_resources": {
+        "cpu_core_percent": 37.281,
+        "memory_end_mib": 170.59,
+        "block_read_bytes": null,
+        "block_write_bytes": null
+      },
+      "sql_resources": {
+        "cpu_core_percent": 2.25,
+        "memory_end_mib": 1218.46,
+        "block_read_bytes": null,
+        "block_write_bytes": null
+      },
+      "repeat": 1
+    },
+    {
+      "broker": "sql",
+      "mode": "burst",
+      "jobs": 1000,
+      "threads": 16,
+      "producer_threads": 4,
+      "payload_bytes": 4096,
+      "seconds": 3.976,
+      "queue_drained_seconds": 3.989,
+      "target_rate_per_second": null,
+      "executions": 1000,
+      "unique_jobs": 1000,
+      "enqueue_per_second": 252.1,
+      "completions_per_second": 251.5,
+      "latency_ms": {
+        "0.5": 41.876,
+        "0.95": 69.499,
+        "0.99": 98.035
+      },
+      "sql_probe_ms": {
+        "0.5": 7.279,
+        "0.95": 14.107,
+        "0.99": 23.502
+      },
+      "sql_probe_samples": 38,
+      "sql_broker_statements": 2154,
+      "sql_log_bytes_written": 19460096,
+      "broker_resources": {
+        "cpu_core_percent": 199.678,
+        "memory_end_mib": 1230.63,
+        "block_read_bytes": null,
+        "block_write_bytes": null
+      },
+      "sql_resources": {
+        "cpu_core_percent": 199.707,
+        "memory_end_mib": 1230.25,
+        "block_read_bytes": null,
+        "block_write_bytes": null
+      },
+      "repeat": 1
+    },
+    {
+      "broker": "rabbitmq",
+      "mode": "burst",
+      "jobs": 1000,
+      "threads": 4,
+      "producer_threads": 4,
+      "payload_bytes": 256,
+      "seconds": 0.721,
+      "queue_drained_seconds": 1.746,
+      "target_rate_per_second": null,
+      "executions": 1000,
+      "unique_jobs": 1000,
+      "enqueue_per_second": 1465.42,
+      "completions_per_second": 1387.79,
+      "latency_ms": {
+        "0.5": 81.731,
+        "0.95": 128.87,
+        "0.99": 131.201
+      },
+      "sql_probe_ms": {
+        "0.5": 3.013,
+        "0.95": 14.694,
+        "0.99": 14.694
+      },
+      "sql_probe_samples": 17,
+      "sql_broker_statements": 0,
+      "sql_log_bytes_written": 0,
+      "broker_resources": {
+        "cpu_core_percent": 42.527,
+        "memory_end_mib": 170.38,
+        "block_read_bytes": null,
+        "block_write_bytes": null
+      },
+      "sql_resources": {
+        "cpu_core_percent": 2.538,
+        "memory_end_mib": 1229.78,
+        "block_read_bytes": null,
+        "block_write_bytes": null
+      },
+      "repeat": 2
+    },
+    {
+      "broker": "sql",
+      "mode": "burst",
+      "jobs": 1000,
+      "threads": 4,
+      "producer_threads": 4,
+      "payload_bytes": 256,
+      "seconds": 6.879,
+      "queue_drained_seconds": 6.939,
+      "target_rate_per_second": null,
+      "executions": 1000,
+      "unique_jobs": 1000,
+      "enqueue_per_second": 567.04,
+      "completions_per_second": 145.37,
+      "latency_ms": {
+        "0.5": 2641.934,
+        "0.95": 4915.08,
+        "0.99": 5085.474
+      },
+      "sql_probe_ms": {
+        "0.5": 2.11,
+        "0.95": 6.692,
+        "0.99": 9.836
+      },
+      "sql_probe_samples": 68,
+      "sql_broker_statements": 2138,
+      "sql_log_bytes_written": 11571200,
+      "broker_resources": {
+        "cpu_core_percent": 66.159,
+        "memory_end_mib": 1232.77,
+        "block_read_bytes": null,
+        "block_write_bytes": null
+      },
+      "sql_resources": {
+        "cpu_core_percent": 66.157,
+        "memory_end_mib": 1232.65,
+        "block_read_bytes": null,
+        "block_write_bytes": null
+      },
+      "repeat": 2
+    },
+    {
+      "broker": "redis",
+      "mode": "burst",
+      "jobs": 1000,
+      "threads": 4,
+      "producer_threads": 4,
+      "payload_bytes": 256,
+      "seconds": 1.189,
+      "queue_drained_seconds": 1.296,
+      "target_rate_per_second": null,
+      "executions": 1000,
+      "unique_jobs": 1000,
+      "enqueue_per_second": 1171.5,
+      "completions_per_second": 840.8,
+      "latency_ms": {
+        "0.5": 202.682,
+        "0.95": 324.214,
+        "0.99": 335.175
+      },
+      "sql_probe_ms": {
+        "0.5": 3.811,
+        "0.95": 7.807,
+        "0.99": 7.807
+      },
+      "sql_probe_samples": 13,
+      "sql_broker_statements": 0,
+      "sql_log_bytes_written": 0,
+      "broker_resources": {
+        "cpu_core_percent": 10.229,
+        "memory_end_mib": 30.92,
+        "block_read_bytes": null,
+        "block_write_bytes": null
+      },
+      "sql_resources": {
+        "cpu_core_percent": 2.078,
+        "memory_end_mib": 1232.48,
+        "block_read_bytes": null,
+        "block_write_bytes": null
+      },
+      "repeat": 2
+    },
+    {
+      "broker": "rabbitmq",
+      "mode": "burst",
+      "jobs": 1000,
+      "threads": 16,
+      "producer_threads": 4,
+      "payload_bytes": 256,
+      "seconds": 0.7,
+      "queue_drained_seconds": 1.728,
+      "target_rate_per_second": null,
+      "executions": 1000,
+      "unique_jobs": 1000,
+      "enqueue_per_second": 1475.78,
+      "completions_per_second": 1428.75,
+      "latency_ms": {
+        "0.5": 34.083,
+        "0.95": 72.732,
+        "0.99": 76.397
+      },
+      "sql_probe_ms": {
+        "0.5": 1.975,
+        "0.95": 15.402,
+        "0.99": 15.402
+      },
+      "sql_probe_samples": 17,
+      "sql_broker_statements": 0,
+      "sql_log_bytes_written": 0,
+      "broker_resources": {
+        "cpu_core_percent": 40.622,
+        "memory_end_mib": 170.23,
+        "block_read_bytes": null,
+        "block_write_bytes": null
+      },
+      "sql_resources": {
+        "cpu_core_percent": 2.291,
+        "memory_end_mib": 1232.52,
+        "block_read_bytes": null,
+        "block_write_bytes": null
+      },
+      "repeat": 2
+    },
+    {
+      "broker": "sql",
+      "mode": "burst",
+      "jobs": 1000,
+      "threads": 16,
+      "producer_threads": 4,
+      "payload_bytes": 256,
+      "seconds": 4.051,
+      "queue_drained_seconds": 4.059,
+      "target_rate_per_second": null,
+      "executions": 1000,
+      "unique_jobs": 1000,
+      "enqueue_per_second": 247.94,
+      "completions_per_second": 246.82,
+      "latency_ms": {
+        "0.5": 41.085,
+        "0.95": 69.903,
+        "0.99": 88.354
+      },
+      "sql_probe_ms": {
+        "0.5": 8.071,
+        "0.95": 28.042,
+        "0.99": 30.08
+      },
+      "sql_probe_samples": 37,
+      "sql_broker_statements": 2162,
+      "sql_log_bytes_written": 11366400,
+      "broker_resources": {
+        "cpu_core_percent": 199.144,
+        "memory_end_mib": 1237.71,
+        "block_read_bytes": null,
+        "block_write_bytes": null
+      },
+      "sql_resources": {
+        "cpu_core_percent": 199.144,
+        "memory_end_mib": 1237.5,
+        "block_read_bytes": null,
+        "block_write_bytes": null
+      },
+      "repeat": 2
+    },
+    {
+      "broker": "redis",
+      "mode": "burst",
+      "jobs": 1000,
+      "threads": 16,
+      "producer_threads": 4,
+      "payload_bytes": 256,
+      "seconds": 0.932,
+      "queue_drained_seconds": 0.934,
+      "target_rate_per_second": null,
+      "executions": 1000,
+      "unique_jobs": 1000,
+      "enqueue_per_second": 1075.24,
+      "completions_per_second": 1073.5,
+      "latency_ms": {
+        "0.5": 5.52,
+        "0.95": 9.974,
+        "0.99": 21.325
+      },
+      "sql_probe_ms": {
+        "0.5": 5.549,
+        "0.95": 10.56,
+        "0.99": 10.56
+      },
+      "sql_probe_samples": 9,
+      "sql_broker_statements": 0,
+      "sql_log_bytes_written": 0,
+      "broker_resources": {
+        "cpu_core_percent": 13.149,
+        "memory_end_mib": 32.77,
+        "block_read_bytes": null,
+        "block_write_bytes": null
+      },
+      "sql_resources": {
+        "cpu_core_percent": 2.316,
+        "memory_end_mib": 1237.28,
+        "block_read_bytes": null,
+        "block_write_bytes": null
+      },
+      "repeat": 2
+    },
+    {
+      "broker": "rabbitmq",
+      "mode": "burst",
+      "jobs": 1000,
+      "threads": 4,
+      "producer_threads": 4,
+      "payload_bytes": 4096,
+      "seconds": 0.728,
+      "queue_drained_seconds": 1.771,
+      "target_rate_per_second": null,
+      "executions": 1000,
+      "unique_jobs": 1000,
+      "enqueue_per_second": 1520.73,
+      "completions_per_second": 1373.36,
+      "latency_ms": {
+        "0.5": 104.905,
+        "0.95": 170.431,
+        "0.99": 176.812
+      },
+      "sql_probe_ms": {
+        "0.5": 9.115,
+        "0.95": 12.219,
+        "0.99": 12.219
+      },
+      "sql_probe_samples": 4,
+      "sql_broker_statements": 0,
+      "sql_log_bytes_written": 0,
+      "broker_resources": {
+        "cpu_core_percent": 34.812,
+        "memory_end_mib": 202.26,
+        "block_read_bytes": null,
+        "block_write_bytes": null
+      },
+      "sql_resources": {
+        "cpu_core_percent": 1.55,
+        "memory_end_mib": 1237.27,
+        "block_read_bytes": null,
+        "block_write_bytes": null
+      },
+      "repeat": 2
+    },
+    {
+      "broker": "sql",
+      "mode": "burst",
+      "jobs": 1000,
+      "threads": 4,
+      "producer_threads": 4,
+      "payload_bytes": 4096,
+      "seconds": 5.941,
+      "queue_drained_seconds": 5.946,
+      "target_rate_per_second": null,
+      "executions": 1000,
+      "unique_jobs": 1000,
+      "enqueue_per_second": 507.35,
+      "completions_per_second": 168.32,
+      "latency_ms": {
+        "0.5": 2561.995,
+        "0.95": 3960.981,
+        "0.99": 3968.552
+      },
+      "sql_probe_ms": {
+        "0.5": 1.957,
+        "0.95": 8.639,
+        "0.99": 8.76
+      },
+      "sql_probe_samples": 58,
+      "sql_broker_statements": 2168,
+      "sql_log_bytes_written": 19939328,
+      "broker_resources": {
+        "cpu_core_percent": 84.518,
+        "memory_end_mib": 1246.8,
+        "block_read_bytes": null,
+        "block_write_bytes": null
+      },
+      "sql_resources": {
+        "cpu_core_percent": 84.518,
+        "memory_end_mib": 1246.68,
+        "block_read_bytes": null,
+        "block_write_bytes": null
+      },
+      "repeat": 2
+    },
+    {
+      "broker": "redis",
+      "mode": "burst",
+      "jobs": 1000,
+      "threads": 4,
+      "producer_threads": 4,
+      "payload_bytes": 4096,
+      "seconds": 1.275,
+      "queue_drained_seconds": 1.385,
+      "target_rate_per_second": null,
+      "executions": 1000,
+      "unique_jobs": 1000,
+      "enqueue_per_second": 1160.5,
+      "completions_per_second": 784.54,
+      "latency_ms": {
+        "0.5": 243.132,
+        "0.95": 396.868,
+        "0.99": 405.981
+      },
+      "sql_probe_ms": {
+        "0.5": 2.634,
+        "0.95": 8.252,
+        "0.99": 8.252
+      },
+      "sql_probe_samples": 14,
+      "sql_broker_statements": 0,
+      "sql_log_bytes_written": 0,
+      "broker_resources": {
+        "cpu_core_percent": 11.64,
+        "memory_end_mib": 39.68,
+        "block_read_bytes": null,
+        "block_write_bytes": null
+      },
+      "sql_resources": {
+        "cpu_core_percent": 2.122,
+        "memory_end_mib": 1246.62,
+        "block_read_bytes": null,
+        "block_write_bytes": null
+      },
+      "repeat": 2
+    },
+    {
+      "broker": "rabbitmq",
+      "mode": "burst",
+      "jobs": 1000,
+      "threads": 16,
+      "producer_threads": 4,
+      "payload_bytes": 4096,
+      "seconds": 0.689,
+      "queue_drained_seconds": 1.713,
+      "target_rate_per_second": null,
+      "executions": 1000,
+      "unique_jobs": 1000,
+      "enqueue_per_second": 1574.79,
+      "completions_per_second": 1452.17,
+      "latency_ms": {
+        "0.5": 93.705,
+        "0.95": 173.256,
+        "0.99": 181.727
+      },
+      "sql_probe_ms": {
+        "0.5": 3.152,
+        "0.95": 23.038,
+        "0.99": 23.038
+      },
+      "sql_probe_samples": 17,
+      "sql_broker_statements": 0,
+      "sql_log_bytes_written": 0,
+      "broker_resources": {
+        "cpu_core_percent": 33.453,
+        "memory_end_mib": 168.64,
+        "block_read_bytes": null,
+        "block_write_bytes": null
+      },
+      "sql_resources": {
+        "cpu_core_percent": 2.192,
+        "memory_end_mib": 1246.63,
+        "block_read_bytes": null,
+        "block_write_bytes": null
+      },
+      "repeat": 2
+    },
+    {
+      "broker": "sql",
+      "mode": "burst",
+      "jobs": 1000,
+      "threads": 16,
+      "producer_threads": 4,
+      "payload_bytes": 4096,
+      "seconds": 4.489,
+      "queue_drained_seconds": 4.5,
+      "target_rate_per_second": null,
+      "executions": 1000,
+      "unique_jobs": 1000,
+      "enqueue_per_second": 223.36,
+      "completions_per_second": 222.77,
+      "latency_ms": {
+        "0.5": 48.235,
+        "0.95": 79.783,
+        "0.99": 96.979
+      },
+      "sql_probe_ms": {
+        "0.5": 8.498,
+        "0.95": 20.548,
+        "0.99": 23.901
+      },
+      "sql_probe_samples": 42,
+      "sql_broker_statements": 2150,
+      "sql_log_bytes_written": 18788352,
+      "broker_resources": {
+        "cpu_core_percent": 198.375,
+        "memory_end_mib": 1257.88,
+        "block_read_bytes": null,
+        "block_write_bytes": null
+      },
+      "sql_resources": {
+        "cpu_core_percent": 198.484,
+        "memory_end_mib": 1257.62,
+        "block_read_bytes": null,
+        "block_write_bytes": null
+      },
+      "repeat": 2
+    },
+    {
+      "broker": "redis",
+      "mode": "burst",
+      "jobs": 1000,
+      "threads": 16,
+      "producer_threads": 4,
+      "payload_bytes": 4096,
+      "seconds": 0.98,
+      "queue_drained_seconds": 1.088,
+      "target_rate_per_second": null,
+      "executions": 1000,
+      "unique_jobs": 1000,
+      "enqueue_per_second": 1022.13,
+      "completions_per_second": 1020.9,
+      "latency_ms": {
+        "0.5": 5.705,
+        "0.95": 8.527,
+        "0.99": 11.026
+      },
+      "sql_probe_ms": {
+        "0.5": 5.222,
+        "0.95": 11.308,
+        "0.99": 11.308
+      },
+      "sql_probe_samples": 11,
+      "sql_broker_statements": 0,
+      "sql_log_bytes_written": 0,
+      "broker_resources": {
+        "cpu_core_percent": 13.861,
+        "memory_end_mib": 43.86,
+        "block_read_bytes": null,
+        "block_write_bytes": null
+      },
+      "sql_resources": {
+        "cpu_core_percent": 2.569,
+        "memory_end_mib": 1257.09,
+        "block_read_bytes": null,
+        "block_write_bytes": null
+      },
+      "repeat": 2
+    },
+    {
+      "broker": "sql",
+      "mode": "sustained",
+      "jobs": 3000,
+      "threads": 4,
+      "producer_threads": 1,
+      "payload_bytes": 256,
+      "seconds": 30.052,
+      "queue_drained_seconds": 30.111,
+      "target_rate_per_second": 100,
+      "executions": 3000,
+      "unique_jobs": 3000,
+      "enqueue_per_second": 100.02,
+      "completions_per_second": 99.83,
+      "latency_ms": {
+        "0.5": 36.014,
+        "0.95": 1296.9,
+        "0.99": 1596.797
+      },
+      "sql_probe_ms": {
+        "0.5": 1.564,
+        "0.95": 3.582,
+        "0.99": 5.816
+      },
+      "sql_probe_samples": 278,
+      "sql_broker_statements": 7322,
+      "sql_log_bytes_written": 29863936,
+      "broker_resources": {
+        "cpu_core_percent": 67.596,
+        "memory_end_mib": 1349.68,
+        "block_read_bytes": null,
+        "block_write_bytes": null
+      },
+      "sql_resources": {
+        "cpu_core_percent": 67.596,
+        "memory_end_mib": 1349.56,
+        "block_read_bytes": null,
+        "block_write_bytes": null
+      }
+    },
+    {
+      "broker": "redis",
+      "mode": "sustained",
+      "jobs": 3000,
+      "threads": 4,
+      "producer_threads": 1,
+      "payload_bytes": 256,
+      "seconds": 29.994,
+      "queue_drained_seconds": 29.996,
+      "target_rate_per_second": 100,
+      "executions": 3000,
+      "unique_jobs": 3000,
+      "enqueue_per_second": 100.03,
+      "completions_per_second": 100.02,
+      "latency_ms": {
+        "0.5": 6.656,
+        "0.95": 12.822,
+        "0.99": 18.269
+      },
+      "sql_probe_ms": {
+        "0.5": 1.754,
+        "0.95": 2.447,
+        "0.99": 3.205
+      },
+      "sql_probe_samples": 278,
+      "sql_broker_statements": 0,
+      "sql_log_bytes_written": 8192,
+      "broker_resources": {
+        "cpu_core_percent": 5.226,
+        "memory_end_mib": 48.68,
+        "block_read_bytes": null,
+        "block_write_bytes": null
+      },
+      "sql_resources": {
+        "cpu_core_percent": 2.926,
+        "memory_end_mib": 1350.87,
+        "block_read_bytes": null,
+        "block_write_bytes": null
+      }
+    },
+    {
+      "broker": "rabbitmq",
+      "mode": "sustained",
+      "jobs": 3000,
+      "threads": 4,
+      "producer_threads": 1,
+      "payload_bytes": 256,
+      "seconds": 29.992,
+      "queue_drained_seconds": 31.03,
+      "target_rate_per_second": 100,
+      "executions": 3000,
+      "unique_jobs": 3000,
+      "enqueue_per_second": 100.03,
+      "completions_per_second": 100.03,
+      "latency_ms": {
+        "0.5": 1.311,
+        "0.95": 2.031,
+        "0.99": 3.557
+      },
+      "sql_probe_ms": {
+        "0.5": 1.914,
+        "0.95": 3.411,
+        "0.99": 4.296
+      },
+      "sql_probe_samples": 286,
+      "sql_broker_statements": 0,
+      "sql_log_bytes_written": 0,
+      "broker_resources": {
+        "cpu_core_percent": 13.143,
+        "memory_end_mib": 156.64,
+        "block_read_bytes": null,
+        "block_write_bytes": null
+      },
+      "sql_resources": {
+        "cpu_core_percent": 3.952,
+        "memory_end_mib": 1357.55,
+        "block_read_bytes": null,
+        "block_write_bytes": null
+      }
+    }
+  ],
+  "images": {
+    "sql": {
+      "image": "mcr.microsoft.com/mssql/server:2022-latest",
+      "image_id": "sha256:2dca9ee5cd5316952d9b6ef4a0c088ac95b55e3502accdda0fc12ad6ede7b905",
+      "repo_digests": [
+        "mcr.microsoft.com/mssql/server@sha256:2dca9ee5cd5316952d9b6ef4a0c088ac95b55e3502accdda0fc12ad6ede7b905"
+      ],
+      "cpu_limit": 2000000000,
+      "memory_limit": 3221225472
+    },
+    "redis": {
+      "image": "redis:7-alpine",
+      "image_id": "sha256:0c0142c3cd69bc030ea09fecfa1c1c0c7d0e7d6081be6bb4957804f23d2cf57a",
+      "repo_digests": [
+        "redis@sha256:0c0142c3cd69bc030ea09fecfa1c1c0c7d0e7d6081be6bb4957804f23d2cf57a"
+      ],
+      "cpu_limit": 2000000000,
+      "memory_limit": 1073741824
+    },
+    "rabbitmq": {
+      "image": "rabbitmq:4-management",
+      "image_id": "sha256:1c70aa901955dff9c3c86975cf77a9498a6e3448336a2e049dde888b44f9b977",
+      "repo_digests": [
+        "rabbitmq@sha256:1c70aa901955dff9c3c86975cf77a9498a6e3448336a2e049dde888b44f9b977"
+      ],
+      "cpu_limit": 2000000000,
+      "memory_limit": 1073741824
+    }
+  }
+}

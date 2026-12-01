@@ -1,0 +1,25 @@
+{
+  "sql": {
+    "product_version": "16.0.4250.1",
+    "recovery_model_desc": "FULL",
+    "delayed_durability_desc": "DISABLED",
+    "is_read_committed_snapshot_on": true
+  },
+  "redis": {
+    "appendonly": "yes",
+    "maxmemory-policy": "noeviction",
+    "appendfsync": "always",
+    "version": "7.4.5"
+  },
+  "rabbitmq": {
+    "version": "4.4.1",
+    "queue_count_checked": 54,
+    "all_queues_durable": true,
+    "queue_types": [
+      "classic"
+    ],
+    "publisher_confirms": true,
+    "message_delivery_mode": 2
+  },
+  "replication": "none; single node per transport"
+}

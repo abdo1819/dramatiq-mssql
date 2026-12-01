@@ -1,0 +1,41 @@
+{
+  "broker": "sql",
+  "mode": "sustained",
+  "jobs": 12000,
+  "threads": 16,
+  "producer_threads": 1,
+  "payload_bytes": 256,
+  "seconds": 120.014,
+  "queue_drained_seconds": 120.072,
+  "target_rate_per_second": 100,
+  "executions": 12000,
+  "unique_jobs": 12000,
+  "enqueue_per_second": 100.0,
+  "completions_per_second": 99.99,
+  "latency_ms": {
+    "0.5": 27.149,
+    "0.95": 65.775,
+    "0.99": 1302.728
+  },
+  "sql_probe_ms": {
+    "0.5": 1.466,
+    "0.95": 4.338,
+    "0.99": 7.974
+  },
+  "sql_probe_samples": 1106,
+  "sql_broker_statements": 30511,
+  "sql_log_bytes_written": 128819200,
+  "broker_resources": {
+    "cpu_core_percent": 78.72,
+    "memory_end_mib": 1396.59,
+    "block_read_bytes": null,
+    "block_write_bytes": null
+  },
+  "sql_resources": {
+    "cpu_core_percent": 78.721,
+    "memory_end_mib": 1396.46,
+    "block_read_bytes": null,
+    "block_write_bytes": null
+  },
+  "requested_duration_seconds": 120
+}

@@ -1,0 +1,39 @@
+services:
+  sql:
+    image: mcr.microsoft.com/mssql/server@sha256:2dca9ee5cd5316952d9b6ef4a0c088ac95b55e3502accdda0fc12ad6ede7b905
+    container_name: dramatiq-validation-sql
+    environment:
+      ACCEPT_EULA: 'Y'
+      MSSQL_SA_PASSWORD: 'Disposable_validation_83!'
+      MSSQL_MEMORY_LIMIT_MB: '2048'
+    ports: ['127.0.0.1:21433:1433']
+    volumes: ['sql-data:/var/opt/mssql']
+    cpus: 2
+    mem_limit: 3g
+    networks: [validation]
+  redis:
+    image: redis@sha256:0c0142c3cd69bc030ea09fecfa1c1c0c7d0e7d6081be6bb4957804f23d2cf57a
+    container_name: dramatiq-validation-redis
+    command: ['redis-server', '--appendonly', 'yes', '--appendfsync', 'always', '--save', '', '--maxmemory', '256mb', '--maxmemory-policy', 'noeviction']
+    ports: ['127.0.0.1:26379:6379']
+    volumes: ['redis-data:/data']
+    cpus: 2
+    mem_limit: 1g
+    networks: [validation]
+  rabbitmq:
+    image: rabbitmq@sha256:1c70aa901955dff9c3c86975cf77a9498a6e3448336a2e049dde888b44f9b977
+    container_name: dramatiq-validation-rabbitmq
+    environment:
+      RABBITMQ_DEFAULT_USER: validation
+      RABBITMQ_DEFAULT_PASS: 'Disposable_validation_83!'
+    ports: ['127.0.0.1:25672:5672', '127.0.0.1:25673:15672']
+    volumes: ['rabbit-data:/var/lib/rabbitmq']
+    cpus: 2
+    mem_limit: 1g
+    networks: [validation]
+networks:
+  validation:
+volumes:
+  sql-data:
+  redis-data:
+  rabbit-data:

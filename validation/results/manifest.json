@@ -1,0 +1,38 @@
+{
+  "completed_at_utc": "2026-12-01T12:55:45.133811+00:00",
+  "tested_pypi_version": "0.2.0rc1",
+  "runtime_source_commit": "0981a983e648d3151962ed7349338f73cb5ed978",
+  "python_dependencies": {
+    "dramatiq": "2.2.0",
+    "SQLAlchemy": "2.1.9",
+    "pyodbc": "5.5.0",
+    "redis": "8.2.0",
+    "pika": "1.5.0"
+  },
+  "runtime_sha256": {
+    "broker.py": "2260bd99b2eefdd9904c77da11125877c20f64415b708f1616643ae305b2e0c2",
+    "results.py": "1caf605e2a25481ef2e26bd95317fb9f93c9f04465dabf76c37a8bb79304dcc2",
+    "cli.py": "3fec0b7f4a983253ee3663a4f6a2fb21af81b6df1160f42423d5d519aff8574f",
+    "__init__.py": "1004ef06fdda75a20f43b92b51a0e672730dfaae5bc5ae89f96ebf7513d5c892"
+  },
+  "files_sha256": {
+    "validation/README.md": "67cfa1519f4b22d6a90e24c9a132037f7e4d73ebae8abeaa5bd58d8e3d8a4291",
+    "validation/soak.py": "2de769e297f1aaf8ff07da5f8b7b08564e9211530ddb0f467228570040858949",
+    "validation/performance.py": "ba33f78caf54bf5a2fdfb85812d8f390855648aa2720e27c58f6eeaa0fd1d22b",
+    "validation/compose.yml": "cdbb2aa2058eb400f75795b67b1355a9e95469099e8843eda4384087d3f1b9b3",
+    "validation/failures.py": "f0ffdd97c5f0b6eb86eaf406b75138d0a581b1bad62be351c8a2695c744bb13d",
+    "validation/common.py": "fa4883fb07b1e073897c0f50ab92e91a5ec6d0b083b807bbe5a739c9461b11e5",
+    "validation/settings.py": "fa78fe289bd985472832b0edfba411c238b3fb62b83e55d3968c3226b22ee4f9",
+    "validation/REPORT.md": "e07de889a3ee727e8df67e8606b156dd13cc0daa5773606a86c52f4d86ab10b4",
+    "validation/summarize.py": "959e5c96aaffb87eb09252fa2a1aae0b3d41f932cf4fcff4333b32047388e9b2",
+    "validation/results/failures.json": "e20aa2864403ac44aba390ab75bb1c707ba60f0675f4bc91580d438da97373db",
+    "validation/results/host.json": "05092fddb264692260ce741ca79c85fd9ad8e15e4710befe4955b64a11c0744a",
+    "validation/results/sql_soak.json": "bd19182c7953cb28d66a9ebcbd57fe8f90e0c178741be843e392be97c8bc5d30",
+    "validation/results/SUMMARY.md": "57fad0adb9fe2edc0c172e72d69f58d735488a5eba28ef7a2a4de2860d85b615",
+    "validation/results/durability.json": "14eb7e62e3437c89771f0cbe0f27bfcbcb56faed692274dcb94b8f9bceee2a13",
+    "validation/results/performance.json": "0652f4aef91329b900639a24ab5d77b5521034e1a586e2dfb5c66ea317488244"
+  },
+  "unique_jobs_and_effects_observed": 57612,
+  "duplicate_executions_in_tcp_fault": 8,
+  "local_regression_tests": "34 passed; includes two summary aggregation tests"
+}

@@ -2,7 +2,7 @@
 
 A SQL Server and Azure SQL transport and result backend for Dramatiq. Enqueue jobs in the same transaction as business data, then let standard Dramatiq workers execute them. No Redis, RabbitMQ, or separate outbox publisher is required for job delivery.
 
-Release candidate **0.2.0rc1**. Functional/failure tests run against real SQL Server; measured performance and the exact tested versions are recorded in [VALIDATION.md](VALIDATION.md). This is an independent third-party integration, not an official Dramatiq broker.
+Published prerelease **0.2.0rc1** on [PyPI](https://pypi.org/project/dramatiq-mssql/0.2.0rc1/). Functional/failure tests run against real SQL Server; measured performance and the exact tested versions are recorded in [VALIDATION.md](VALIDATION.md). This is an independent third-party integration, not an official Dramatiq broker.
 
 ## Install and start
 
@@ -87,6 +87,12 @@ SQL Server **Service Broker** does provide `WAITFOR RECEIVE`, transactional mess
 
 Idle polling backs off with jitter from 50 ms to 1 s by default. At the maximum interval, each idle consumer performs roughly one claim query per second, plus only applicable heartbeat work. Dramatiq may start separate normal and delay consumers for each queue. Tune `poll_interval` and `max_poll_interval` to trade pickup latency against idle database load. These are not execution timeouts.
 
+## Measured performance and deployment recovery
+
+See the [comparison report](validation/REPORT.md), [generated tables](validation/results/SUMMARY.md), and [reproduction guide](validation/README.md). The published version was exercised against durable SQL Server, Redis and RabbitMQ profiles with repeated burst trials, idle measurement, sustained load, SQL read probes, and actual restart/TCP-cutoff scenarios.
+
+The measurements show a substantial speed and SQL-resource tradeoff. This version should not be selected for low-latency, high-rate workloads solely because enqueue is atomic. Compare its measured capacity and pickup latency against your actual requirements. The failure tests also demonstrate duplicate execution after a network cutoff: external effects must remain idempotent.
+
 ## Configuration
 
 | Parameter | Default | Meaning |
@@ -139,6 +145,6 @@ python -m build
 python -m twine check dist/*
 ```
 
-Without credentials, integration tests explicitly skip; `--require-mssql` prevents a misleading green run. Tests provision unique tables, use real concurrent consumers and kill real subprocesses. CI defines Python/Dramatiq/SQL Server combinations with RCSI coverage, builds distributions, and checks metadata. Defined CI coverage is not a claim that hosted CI has already run.
+Without credentials, integration tests explicitly skip; `--require-mssql` prevents a misleading green run. Tests provision unique tables, use real concurrent consumers and kill real subprocesses. CI defines Python/Dramatiq/SQL Server combinations with RCSI coverage, builds distributions, and checks metadata. The three hosted compatibility jobs passed in the [publication run](https://github.com/abdo1819/dramatiq-mssql/actions/runs/46647126567).
 
-[Benchmark instructions](benchmarks/README.md), [source/design review](DESIGN.md), [release checklist](RELEASING.md), and [change log](CHANGELOG.md) describe evidence and operational boundaries. Distribution upload uses a manually triggered, test-gated trusted-publishing workflow; configure the GitHub `pypi` environment and PyPI publisher before running it. This checkout has not been uploaded to PyPI.
+[Benchmark instructions](benchmarks/README.md), [source/design review](DESIGN.md), [release checklist](RELEASING.md), and [change log](CHANGELOG.md) describe evidence and operational boundaries. Distribution upload uses a manually triggered, test-gated trusted-publishing workflow; configure the GitHub `pypi` environment and PyPI publisher before running it. Version 0.2.0rc1 has been uploaded to PyPI; subsequent validation documentation is maintained on main.

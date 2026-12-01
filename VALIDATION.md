@@ -11,7 +11,7 @@ Local integration tests used a dedicated SQL Server database. Each test provisio
 | 3.13.2 | 2.2.0 | 2.1.9 / 5.5.0 | ON | 32 passed |
 | 3.13.2 | 2.2.0, installed wheel | 2.1.9 / 5.5.0 | OFF | 32 passed |
 
-GitHub's defined Python 3.10/3.12/3.13 and SQL Server 2022/2025 matrix has not yet been executed on a remote repository. Azure SQL Database/Managed Instance have not been exercised against live cloud accounts. Compatibility targets must not be presented as completed certification.
+The hosted Python 3.10 / Dramatiq 1.18 / SQL Server 2022, Python 3.12 / Dramatiq 2.0 / SQL Server 2022, and Python 3.13 / Dramatiq 2.2 / SQL Server 2025 jobs passed in [the publishing run](https://github.com/abdo1819/dramatiq-mssql/actions/runs/46647126567). Azure SQL Database/Managed Instance have not been exercised against live cloud accounts. Compatibility targets must not be presented as completed certification.
 
 Tests cover concurrent batch claims; locked-head skipping; commit/rollback; stale epochs including redelivery to the same consumer; process-kill recovery; lease renewal beyond lease duration; native delayed availability; prefetch; cached-claim release; malformed-message dead-lettering; retry/delay through actual workers; real result middleware; concurrent result upserts; expired results; killed SQL connection recovery; forked producers; legacy schema upgrade; serialized provisioning; queue-name case sensitivity; injected operational failure; metrics and CLI exit codes.
 
@@ -19,4 +19,6 @@ Local no-op benchmark smoke run: 500 jobs, 4 threads, 256-byte payload, Python 3
 
 Wheel and source distribution build and `twine check` passed. Ruff lint and formatting checks passed. The built wheel was installed into a separate target directory and passed the full 32-test suite; the runner asserted that imports resolved to the installed wheel, not the source tree.
 
-No package has been uploaded to PyPI and no production application has been migrated. To graduate from release candidate to stable, execute the hosted compatibility matrix and sustained-load/resource-impact measurements on representative deployment hardware. Additional failover, network partition and disk-pressure testing are recommended for deployment-specific resilience requirements.
+Version 0.2.0rc1 was uploaded to PyPI and installation from the public registry verified. No production application has been migrated. Repeated broker comparisons, a two-minute SQL soak, and live restart/network-cutoff recovery are recorded in [validation/REPORT.md](validation/REPORT.md). To graduate from release candidate to stable, address the measured latency/capacity limitations and repeat deployment-specific validation on representative hardware. Additional failover, network partition and disk-pressure testing are recommended for deployment-specific resilience requirements.
+
+The post-publication validation/documentation update passed 34 local regression tests, including two tests for report aggregation. Reproduction services were removed after measurements. Package runtime source hashes match the published wheel; provenance and measurement hashes are in [validation/results/manifest.json](validation/results/manifest.json).
