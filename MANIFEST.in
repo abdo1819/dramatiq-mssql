@@ -1,0 +1,4 @@
+include README.md LICENSE CHANGELOG.md DESIGN.md VALIDATION.md RELEASING.md SECURITY.md
+recursive-include tests *.py
+recursive-include benchmarks *.py *.md
+recursive-include scripts *.py

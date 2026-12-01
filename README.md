@@ -1,31 +1,50 @@
 # dramatiq-mssql
 
-Experimental SQL Server broker for Dramatiq. Jobs are SQL rows: workers claim them directly, without Redis, RabbitMQ, or an outbox publisher. This repository is independent of COE-CORE; no application migration is included.
+A SQL Server and Azure SQL transport and result backend for Dramatiq. Enqueue jobs in the same transaction as business data, then let standard Dramatiq workers execute them. No Redis, RabbitMQ, or separate outbox publisher is required for job delivery.
 
-Requires Python 3.10+, SQLAlchemy 2, pyodbc, and Microsoft ODBC Driver 18. The current validation environment is Python 3.13 and the installed Dramatiq version; broader compatibility is not yet certified.
+Release candidate **0.2.0rc1**. Functional/failure tests run against real SQL Server; measured performance and the exact tested versions are recorded in [VALIDATION.md](VALIDATION.md). This is an independent third-party integration, not an official Dramatiq broker.
+
+## Install and start
+
+Python 3.10+, Microsoft ODBC Driver 18, SQLAlchemy 2 and pyodbc are required. SQL Server 2019+ / Azure SQL Database / Azure SQL Managed Instance are targeted; see validation for environments actually exercised.
 
 ```bash
-pip install -e '.[test]'
+python -m pip install dramatiq-mssql==0.2.0rc1
+# Before publication, install the local checkout instead:
+python -m pip install -e .
 ```
+
+Set `MSSQL_BROKER_URL` to a SQLAlchemy `mssql+pyodbc` URL. Use a properly escaped URL or SQLAlchemy `URL.create()`; never commit credentials. Install Microsoft's ODBC driver separately. Configure encrypted connections and certificate verification for production.
+
+Provision with a database principal allowed to create/alter tables and indexes:
+
+```bash
+dramatiq-mssql init --results
+```
+
+Save the following as `tasks.py`:
 
 ```python
 import os
 import dramatiq
 from dramatiq_mssql import MSSQLBroker
 
-broker = MSSQLBroker(url=os.environ['DATABASE_URL'])
-# Run once during deployment, not concurrently across worker startups.
-broker.create_schema()
+broker = MSSQLBroker(url=os.environ["MSSQL_BROKER_URL"])
 dramatiq.set_broker(broker)
+
 
 @dramatiq.actor(max_retries=3)
 def process_document(document_id):
     print(document_id)
 ```
 
-Start with `dramatiq tasks` (where the example is saved as tasks.py). Actors use standard `.send()` and `.send_with_options(delay=...)`. Retries, actors, middleware, and worker execution remain Dramatiq responsibilities.
+```bash
+dramatiq tasks
+```
 
-## Transactional publication
+Submit with `process_document.send(document_id)`. Delayed messages use `send_with_options(args=(document_id,), delay=5000)`. Dramatiq supplies retries, pipelines, actor middleware and execution concurrency. Broker priority is separate from Dramatiq's actor priority: higher `broker_priority` values are claimed first, with no starvation guarantee.
+
+## Atomic business writes
 
 ```python
 with application_engine.begin() as connection:
@@ -33,27 +52,83 @@ with application_engine.begin() as connection:
     broker.enqueue(process_document.message(document_id), connection=connection)
 ```
 
-Use a SQLAlchemy Connection from the same database containing the broker table. For a SQLAlchemy Session use `session.connection()` inside its managed transaction. The broker never commits or rolls back a caller-owned connection. Middleware `after_enqueue` runs after INSERT, before the application's eventual commit; middleware with external side effects needs care. `.send()` uses a separate transaction: use the explicit connection API when atomic business writes are required. Autocommit connections and SNAPSHOT/SERIALIZABLE transactions are unsupported for queue claiming; worker engines must use READ COMMITTED isolation.
+Both the business tables and broker table must be in the database reached by that connection. For a SQLAlchemy Session, use `session.connection()` within its transaction. The broker does not commit, roll back, change isolation, or close caller-owned connections. Autocommit connections are rejected. `.send()` opens an independent transaction; use explicit `connection=` for atomic business writes.
 
-## Semantics and limits
+Middleware `after_enqueue` observes an INSERT, not a caller's later commit. Middleware doing external work must account for rollback. There are no automatic retries on enqueue connection errors: a disconnected commit may have succeeded. Use application idempotency keys when deduplicating submissions is required.
 
-- At-least-once execution. A delivery has its own UUID; retrying the same logical Dramatiq message creates a distinct delivery.
-- Atomic ordered TOP/UPDATE/OUTPUT claims use UPDLOCK, READPAST, READCOMMITTEDLOCK. RCSI ON and OFF are supported. No transaction is held open while an actor runs. SQL database time determines leases.
-- Each claim has a fresh ownership token; each consumer has a heartbeat thread renewing its outstanding claims. Ack, nack, requeue, and renewal are fenced by both token and unexpired lease. Expired work is reclaimed by a future consumer; no publisher or periodic reaper is required.
-- Heartbeats include prefetched and executing work. A consumer process crash stops renewal. A hung actor with a healthy heartbeat still needs Dramatiq time limits or external monitoring. Lease expiry can overlap external side effects: actors must be idempotent.
-- Prefetch bounds outstanding work. This first implementation claims one row per round trip rather than batching, prioritizing a small correct baseline over maximum throughput.
-- Delays follow Dramatiq's DQ/eta protocol. Its consumer manages the ETA and moves messages to the execution queue. Very large delayed backlogs may occupy prefetch slots; database-native scheduled delivery is future work.
-- Terminal rejected messages are retained as `dead`; call `purge_dead()` periodically. Ack deletes successful messages. Business audit history belongs in application tables.
-- Connections are borrowed per operation; heartbeat connections are never shared with consumer threads. Pool size must allow simultaneous heartbeats and claims. Configure ODBC login/query timeouts and database permissions for your environment.
-- Provision schema explicitly. Custom schemas must already exist. Concurrent provisioning, schema migrations, result backends, queue-global priority, batch claims, and exactly-once side effects are not implemented.
-- Do not carry pooled SQL connections across fork. Create the engine in each child or call `engine.dispose(close=False)` in a child-init hook before SQL use. Broker construction performs no connection I/O, but provisioning in the parent does.
-- Errors are surfaced as Dramatiq connection errors. Ambiguous commits are not blindly retried. A failed enqueue may have committed: applications needing deduplicated submissions need a business idempotency key.
-- READPAST skips row locks, not page locks; this is not a guarantee of nonblocking behavior. READCOMMITTEDLOCK and ROWLOCK cannot be combined (same granularity hint group). Test indexes, RCSI, and lock escalation against production workloads.
+## Results
 
-## Tests
+```python
+from dramatiq.results import Results
+from dramatiq_mssql import MSSQLBackend
 
-Set `MSSQL_TEST_URL` to a SQLAlchemy pyodbc URL for a disposable SQL Server database, then run `python -m pytest -q`. Tests create and drop uniquely named broker tables. Without the URL only validation tests run; integration tests explicitly skip.
+backend = MSSQLBackend(broker=broker)
+broker.add_middleware(Results(backend=backend))
+# Mark relevant actors store_results=True.
+# message.get_result(backend=backend, block=True, timeout=10000)
+```
 
-Coverage includes same-transaction rollback, concurrent consumers, skipping a locked head, duplicate logical IDs, abandoned delivery recovery, stale acknowledgement fencing, heartbeat renewal beyond lease length, prefetch, requeue, dead-letter cleanup, and a real Dramatiq Worker exercising retry and delayed execution. Run against RCSI ON and OFF. Load/fault testing and a version compatibility matrix remain required before production adoption.
+Provision the results table with `init --results` or `backend.create_schema()`. Results have TTLs and support Dramatiq exception envelopes. Expired results are invisible immediately and physically removed by periodic maintenance. Different brokers sharing a result table should use distinct result namespaces where appropriate.
 
-See [DESIGN.md](DESIGN.md) for source review and tradeoffs.
+## Consumption, scheduling and recovery
+
+- Workers atomically claim batches using `UPDATE ... OUTPUT` with `UPDLOCK`, `READPAST`, and `READCOMMITTEDLOCK`. RCSI ON and OFF are supported. Execution happens outside SQL transactions.
+- Every delivery and every ownership epoch has its own identifier. Ack/nack/requeue/renewal require current unexpired ownership; stale acknowledgements cannot delete a newer delivery.
+- Consumer heartbeat threads renew all outstanding claims in bounded batches. Killing a worker stops renewal; another consumer can reclaim expired work without a separate reaper.
+- Delayed messages remain unclaimed in SQL until database time reaches their availability. Future messages therefore do not fill worker prefetch slots. Dramatiq's DQ protocol is retained for worker compatibility.
+- A worker crash, lease expiry, or disconnect can cause duplicate execution. External side effects must be idempotent. A heartbeat cannot prove that an actor is making progress; use actor time limits and execution monitoring.
+- Order is priority, availability and insertion sequence at claim time. Concurrent execution and locked-row skipping do not preserve completion order.
+
+## Why polling? Can SQL Server wait for messages?
+
+A normal SQL table has no portable blocking row-change receive operation. `WAITFOR DELAY` is a timed wait, not an event notification. Query Notifications have subscription and query restrictions and are not a durable job queue.
+
+SQL Server **Service Broker** does provide `WAITFOR RECEIVE`, transactional messages, and native queues. It is available on SQL Server and Azure SQL Managed Instance, but not Azure SQL Database. Its conversation lifecycle, poison handling and transactional receive semantics require a different broker design. Keeping a RECEIVE transaction open across a long external API call is inappropriate; receiving and committing first still requires durable execution recovery. This release deliberately uses the table transport rather than claiming to support Service Broker.
+
+Idle polling backs off with jitter from 50 ms to 1 s by default. At the maximum interval, each idle consumer performs roughly one claim query per second, plus only applicable heartbeat work. Dramatiq may start separate normal and delay consumers for each queue. Tune `poll_interval` and `max_poll_interval` to trade pickup latency against idle database load. These are not execution timeouts.
+
+## Configuration
+
+| Parameter | Default | Meaning |
+|---|---:|---|
+| `url` / `engine` | required | Exactly one SQLAlchemy URL or engine |
+| `schema`, `table` | `dbo`, `dramatiq_messages` | Existing schema and queue table |
+| `batch_size` | 64 | Maximum messages per claim; at most 500 |
+| `lease_seconds` | 60 | Ownership horizon measured by SQL Server time |
+| `heartbeat_seconds` | 15 | Renewal interval; must be less than half the lease |
+| `poll_interval` | 0.05 | Initial idle polling interval, seconds |
+| `max_poll_interval` | 1.0 | Maximum idle polling interval, seconds |
+| `query_timeout` | 15 | pyodbc operation timeout, seconds |
+| `max_payload_bytes` | 16 MiB | Maximum encoded message/result size |
+
+Use a SQLAlchemy engine with suitable `pool_size`, `max_overflow`, `pool_timeout` and ODBC login timeout. Budget connections for consumers, heartbeats, producers, and result access. The broker sets READ COMMITTED only on its own borrowed operational connections. Passed engines stay owned by the caller. After POSIX fork, the child's inherited pool is replaced without closing parent sockets. Construct consumers after fork.
+
+READPAST skips row locks, not page locks: indexes and short transactions still matter. Do not assume the queue is nonblocking under all SQL workloads. Schema creation is explicit, serialized with `sp_getapplock`, and upgrades the original 0.1 table. Migration may rebuild indexes and take schema locks: back up and quiesce workers before upgrading. Unrecognized custom index dependencies may make migration fail and roll back rather than remove custom objects.
+
+## Operations
+
+```bash
+dramatiq-mssql stats
+dramatiq-mssql check --max-ready-age-seconds 300
+dramatiq-mssql purge --retention-seconds 604800 --results
+```
+
+`check` exits 0 for acceptable backlog, 1 for overdue ready work or expired leases, and 2 on an operational error. An empty healthy queue does not prove workers are alive: combine backlog checks with a synthetic task and process/container supervision. CLI output contains no job payloads or connection URLs.
+
+Schedule `purge` periodically. It deletes bounded batches; repeat until no rows are deleted for large backlogs. Successful deliveries are deleted on ack; rejected deliveries remain `dead`. Store business history separately. `flush` is destructive and intended for tests/controlled administration, never routine production health checks.
+
+## Tests, benchmarks and release
+
+```bash
+python -m pip install -e '.[test]'
+# MSSQL_TEST_URL must point to a disposable database.
+python -m pytest --require-mssql --timeout=90 -q
+ruff check .
+ruff format --check .
+python -m build
+python -m twine check dist/*
+```
+
+Without credentials, integration tests explicitly skip; `--require-mssql` prevents a misleading green run. Tests provision unique tables, use real concurrent consumers and kill real subprocesses. CI defines Python/Dramatiq/SQL Server combinations with RCSI coverage, builds distributions, and checks metadata. Defined CI coverage is not a claim that hosted CI has already run.
+
+[Benchmark instructions](benchmarks/README.md), [source/design review](DESIGN.md), [release checklist](RELEASING.md), and [change log](CHANGELOG.md) describe evidence and operational boundaries. Distribution upload uses a manually triggered, test-gated trusted-publishing workflow; configure the GitHub `pypi` environment and PyPI publisher before running it. This checkout has not been uploaded to PyPI.

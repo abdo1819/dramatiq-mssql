@@ -1,0 +1,57 @@
+name: Test and package
+on:
+  push:
+  pull_request:
+  workflow_call:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - python: '3.10'
+            dramatiq: '1.18.0'
+            sql: '2022-latest'
+            rcsi: 'OFF'
+          - python: '3.12'
+            dramatiq: '2.0.0'
+            sql: '2022-latest'
+            rcsi: 'ON'
+          - python: '3.13'
+            dramatiq: '2.2.0'
+            sql: '2025-latest'
+            rcsi: 'ON'
+    services:
+      sql:
+        image: mcr.microsoft.com/mssql/server:${{ matrix.sql }}
+        env:
+          ACCEPT_EULA: 'Y'
+          MSSQL_SA_PASSWORD: 'Disposable_CI_Only_39!'
+        ports: ['1433:1433']
+    env:
+      MSSQL_SA_PASSWORD: 'Disposable_CI_Only_39!'
+      TEST_RCSI: ${{ matrix.rcsi }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Install Microsoft ODBC driver
+        run: |
+          curl -fsSL https://packages.microsoft.com/config/ubuntu/24.04/packages-microsoft-prod.deb -o /tmp/microsoft.deb
+          sudo dpkg -i /tmp/microsoft.deb
+          sudo apt-get update
+          sudo ACCEPT_EULA=Y apt-get install -y msodbcsql18 unixodbc-dev
+      - run: python -m pip install -e '.[test]' 'dramatiq==${{ matrix.dramatiq }}'
+      - run: ruff check . && ruff format --check .
+      - run: python scripts/ci_database.py
+      - run: python -m pytest --require-mssql --timeout=90 -q
+      - run: python -m build && python -m twine check dist/*
+      - uses: actions/upload-artifact@v4
+        with:
+          name: distributions-${{ matrix.python }}
+          path: dist/

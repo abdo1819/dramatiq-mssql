@@ -1,16 +1,39 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "dramatiq-mssql"
-version = "0.1.0"
-description = "Transactional SQL Server broker for Dramatiq"
+version = "0.2.0rc1"
+description = "Transactional SQL Server and Azure SQL broker and result backend for Dramatiq"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
 requires-python = ">=3.10"
+authors = [{name = "dramatiq-mssql contributors"}]
+keywords = ["dramatiq", "mssql", "sqlserver", "azure-sql", "task-queue"]
+classifiers = [
+ "Development Status :: 4 - Beta",
+ "Programming Language :: Python :: 3",
+ "Topic :: System :: Distributed Computing",
+]
 dependencies = ["dramatiq>=1.18,<3", "SQLAlchemy>=2,<3", "pyodbc>=5,<6"]
 
+[project.scripts]
+dramatiq-mssql = "dramatiq_mssql.cli:main"
+
 [project.optional-dependencies]
-test = ["pytest>=8"]
+benchmark = ["dramatiq[redis,rabbitmq]>=1.18,<3"]
+test = ["pytest>=8", "pytest-timeout>=2", "ruff==0.17.6", "build>=1", "twine>=6"]
+
+[tool.setuptools.packages.find]
+include = ["dramatiq_mssql*"]
 
 [tool.pytest.ini_options]
 markers = ["integration: requires MSSQL_TEST_URL pointing at a disposable database"]
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F"]
