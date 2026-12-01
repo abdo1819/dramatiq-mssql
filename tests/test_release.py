@@ -237,12 +237,15 @@ def test_fork_discards_inherited_pool(broker):
 def test_idle_connection_killed_recovers(broker):
     from sqlalchemy import create_engine
     from sqlalchemy.pool import NullPool
+    from sqlalchemy.engine import make_url
 
     with broker.transaction() as c:
         spid = c.execute(text("SELECT @@SPID")).scalar_one()
-    killer = create_engine(os.environ["MSSQL_TEST_URL"], poolclass=NullPool, isolation_level="AUTOCOMMIT")
+    admin_url = make_url(os.environ["MSSQL_TEST_URL"]).update_query_dict({"APP": "dramatiq-kill-test-" + uuid4().hex})
+    killer = create_engine(admin_url, poolclass=NullPool, isolation_level="AUTOCOMMIT")
     try:
         with killer.connect() as c:
+            assert c.execute(text("SELECT @@SPID")).scalar_one() != spid
             c.exec_driver_sql(f"KILL {int(spid)}")
     finally:
         killer.dispose()

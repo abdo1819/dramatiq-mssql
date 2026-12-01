@@ -58,13 +58,29 @@ def test_concurrent_claims(broker):
     for _ in range(40):
         broker.enqueue(msg())
 
+    completed = 0
+    lock = threading.Lock()
+
     def drain(_):
+        nonlocal completed
         found = []
-        token = str(uuid4())
-        while row := broker.claim("test", token):
+        deadline = time.monotonic() + 15
+        while time.monotonic() < deadline:
+            with lock:
+                if completed == 40:
+                    return found
+            token = str(uuid4())
+            row = broker.claim("test", token)
+            if row is None:
+                # READPAST can temporarily skip all candidates held by another
+                # claimant. An empty read is not evidence the queue is drained.
+                time.sleep(0.005)
+                continue
             found.append(str(row.delivery_id))
-            broker.settle(str(row.delivery_id), token, "ack")
-        return found
+            assert broker.settle(str(row.delivery_id), token, "ack") == 1
+            with lock:
+                completed += 1
+        raise AssertionError("Concurrent consumers did not drain all 40 jobs")
 
     with ThreadPoolExecutor(max_workers=8) as pool:
         deliveries = sum(pool.map(drain, range(8)), [])

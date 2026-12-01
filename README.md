@@ -101,6 +101,16 @@ Idle polling backs off with jitter from 50 ms to 1 s by default. At the maximum 
 | `query_timeout` | 15 | pyodbc operation timeout, seconds |
 | `max_payload_bytes` | 16 MiB | Maximum encoded message/result size |
 
+SQLAlchemy recommends disabling pyodbc's separate internal pool before creating any connections, so SQLAlchemy controls physical connection lifetimes:
+
+```python
+import pyodbc
+
+pyodbc.pooling = False
+```
+
+This is application-wide configuration; the library does not change it implicitly. See [SQLAlchemy's pooling guidance](https://docs.sqlalchemy.org/en/20/dialects/mssql.html#pyodbc-pooling-connection-close-behavior).
+
 Use a SQLAlchemy engine with suitable `pool_size`, `max_overflow`, `pool_timeout` and ODBC login timeout. Budget connections for consumers, heartbeats, producers, and result access. The broker sets READ COMMITTED only on its own borrowed operational connections. Passed engines stay owned by the caller. After POSIX fork, the child's inherited pool is replaced without closing parent sockets. Construct consumers after fork.
 
 READPAST skips row locks, not page locks: indexes and short transactions still matter. Do not assume the queue is nonblocking under all SQL workloads. Schema creation is explicit, serialized with `sp_getapplock`, and upgrades the original 0.1 table. Migration may rebuild indexes and take schema locks: back up and quiesce workers before upgrading. Unrecognized custom index dependencies may make migration fail and roll back rather than remove custom objects.

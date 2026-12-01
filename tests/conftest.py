@@ -1,8 +1,14 @@
 import os
 from uuid import uuid4
 import pytest
+import pyodbc
 from sqlalchemy import create_engine, text
 from dramatiq_mssql import MSSQLBroker
+
+
+# SQLAlchemy owns test connection lifetimes; a second ODBC pool would reuse
+# server sessions deliberately killed by recovery tests. Set before first SQL.
+pyodbc.pooling = False
 
 
 @pytest.fixture
